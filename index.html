@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free ovulation calculator 2025. Find your fertile window, ovulation date, and conception probability. 100% private — no data leaves your device." />
+  <meta name="keywords" content="ovulation calculator, fertile window calculator, ovulation date, when am I ovulating, fertility calculator, conception calculator, menstrual cycle calculator" />
+  <meta name="author" content="DarnOsint" />
+  <meta property="og:title" content="Ovulation Calculator 2025 | Free Fertile Window and Ovulation Date Tool" />
+  <meta property="og:description" content="Calculate your ovulation date and fertile window instantly. Free, private, no sign-up required." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Ovulation Calculator 2025 | Free Fertile Window and Ovulation Date Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🌸</span>
+        <span class="logo-text">Ovulation Calculator</span>
+      </div>
+      <p class="header-sub">Free · Private · No Sign-Up Required</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- Input Card -->
+    <section class="card input-card" aria-label="Calculator inputs">
+      <h1 class="card-title">Find Your Fertile Window</h1>
+      <p class="card-desc">Enter your cycle details below to calculate your ovulation date, fertile window, and conception probabilities.</p>
+
+      <form id="calcForm" novalidate>
+        <div class="form-group">
+          <label for="lmpDate">First Day of Last Period</label>
+          <input
+            type="date"
+            id="lmpDate"
+            name="lmpDate"
+            required
+            aria-required="true"
+            aria-describedby="lmpHint"
+          />
+          <span class="input-hint" id="lmpHint">The first day you saw full flow</span>
+        </div>
+
+        <div class="form-group">
+          <label for="cycleLength">Average Cycle Length (days)</label>
+          <div class="cycle-input-row">
+            <input
+              type="range"
+              id="cycleLengthRange"
+              min="21"
+              max="35"
+              value="28"
+              aria-label="Cycle length slider"
+            />
+            <input
+              type="number"
+              id="cycleLength"
+              name="cycleLength"
+              min="21"
+              max="35"
+              value="28"
+              required
+              aria-required="true"
+              aria-describedby="cycleHint"
+            />
+            <span class="unit-label">days</span>
+          </div>
+          <span class="input-hint" id="cycleHint">Most cycles are between 21 and 35 days. The average is 28.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="periodLength">Period Length (days)</label>
+          <div class="cycle-input-row">
+            <input
+              type="range"
+              id="periodLengthRange"
+              min="1"
+              max="10"
+              value="5"
+              aria-label="Period length slider"
+            />
+            <input
+              type="number"
+              id="periodLength"
+              name="periodLength"
+              min="1"
+              max="10"
+              value="5"
+              required
+              aria-required="true"
+            />
+            <span class="unit-label">days</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-calculate" id="calculateBtn">
+          Calculate My Fertile Window
+        </button>
+      </form>
+    </section>
+
+    <!-- Results Section (hidden until calculated) -->
+    <section class="results-section" id="resultsSection" aria-live="polite" hidden>
+
+      <!-- Key Dates Row -->
+      <div class="key-dates-grid">
+        <div class="key-date-card ovulation-card">
+          <div class="key-date-icon">🌟</div>
+          <div class="key-date-label">Ovulation Day</div>
+          <div class="key-date-value" id="ovulationDate">—</div>
+          <div class="key-date-sub" id="ovulationDow">—</div>
+        </div>
+        <div class="key-date-card fertile-card">
+          <div class="key-date-icon">🌿</div>
+          <div class="key-date-label">Fertile Window</div>
+          <div class="key-date-value" id="fertileRange">—</div>
+          <div class="key-date-sub">6-day window</div>
+        </div>
+        <div class="key-date-card period-card">
+          <div class="key-date-icon">📅</div>
+          <div class="key-date-label">Next Period</div>
+          <div class="key-date-value" id="nextPeriodDate">—</div>
+          <div class="key-date-sub" id="nextPeriodDow">—</div>
+        </div>
+      </div>
+
+      <!-- Conception Probability Chart -->
+      <div class="card prob-card">
+        <h2 class="section-title">Conception Probability by Day</h2>
+        <p class="section-desc">Relative probability of conception based on timing of intercourse around ovulation.</p>
+        <div class="prob-chart" id="probChart" aria-label="Conception probability chart"></div>
+        <div class="prob-legend">
+          <span class="legend-item peak">Peak Fertility</span>
+          <span class="legend-item high">High Fertility</span>
+          <span class="legend-item moderate">Moderate</span>
+          <span class="legend-item low">Low</span>
+          <span class="legend-item none">Not Fertile</span>
+        </div>
+      </div>
+
+      <!-- Calendar Section -->
+      <div class="card calendar-card">
+        <h2 class="section-title">Your Cycle Calendar</h2>
+        <p class="section-desc">Showing the next 3 months of projected cycles.</p>
+        <div class="calendar-legend">
+          <span class="cal-legend-item"><span class="dot dot-period"></span>Period</span>
+          <span class="cal-legend-item"><span class="dot dot-fertile"></span>Fertile Window</span>
+          <span class="cal-legend-item"><span class="dot dot-ovulation"></span>Ovulation</span>
+          <span class="cal-legend-item"><span class="dot dot-next-period"></span>Next Period</span>
+        </div>
+        <div class="calendars-container" id="calendarsContainer"></div>
+      </div>
+
+      <!-- Tips Card -->
+      <div class="card tips-card">
+        <h2 class="section-title">Tips to Improve Your Chances</h2>
+        <ul class="tips-list">
+          <li>
+            <span class="tip-icon">💚</span>
+            <div>
+              <strong>Time intercourse during the fertile window.</strong>
+              The highest probability days are the day before and the day of ovulation. Sperm can survive 3–5 days, so earlier in the window also counts.
+            </div>
+          </li>
+          <li>
+            <span class="tip-icon">🌡️</span>
+            <div>
+              <strong>Track your basal body temperature (BBT).</strong>
+              A slight rise of 0.2–0.5°C after ovulation confirms it occurred. Over several cycles this helps refine your personal pattern.
+            </div>
+          </li>
+          <li>
+            <span class="tip-icon">🔍</span>
+            <div>
+              <strong>Watch for cervical mucus changes.</strong>
+              Clear, stretchy, egg-white-like mucus signals peak fertility. This is one of the most reliable physical signs.
+            </div>
+          </li>
+          <li>
+            <span class="tip-icon">📊</span>
+            <div>
+              <strong>Track multiple cycles.</strong>
+              Ovulation timing can shift. The more cycles you track, the more accurate your predictions become.
+            </div>
+          </li>
+          <li>
+            <span class="tip-icon">🏥</span>
+            <div>
+              <strong>Consult a healthcare provider.</strong>
+              If you have irregular cycles or have been trying to conceive for over 12 months (6 months if over 35), speak with a fertility specialist.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Disclaimer -->
+      <p class="disclaimer">
+        This calculator is for informational purposes only and does not constitute medical advice.
+        Cycle lengths and ovulation timing vary between individuals. Consult a qualified healthcare provider for personalized fertility guidance.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">Ovulation Calculator 2025</p>
+      <p class="footer-privacy">100% private — all calculations happen in your browser. No data is ever sent to any server.</p>
+      <div class="donate-section">
+        <p class="donate-title">💖 Support This Free Tool</p>
+        <div class="donate-addresses">
+          <div class="donate-item">
+            <span class="donate-label">BTC</span>
+            <code class="donate-addr">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code>
+          </div>
+          <div class="donate-item">
+            <span class="donate-label">SOL</span>
+            <code class="donate-addr">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+          </div>
+        </div>
+      </div>
+      <p class="footer-license">MIT License &copy; 2025 DarnOsint &mdash; <a href="https://github.com/DarnOsint/ovulation-calculator" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
